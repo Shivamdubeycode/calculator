@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+     
+    <style>
+        /* Reset and base styles */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Calculator container */
+.calculator {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+  width: 320px;
+  position: fixed;
+}
+
+/* Display screen */
+#display {
+  width: 100%;
+  height: 50px;
+  font-size: 24px;
+  text-align: right;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+/* Button grid */
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+/* Buttons */
+button {
+  height: 50px;
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  background-color: #007bff;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+/* Special buttons */
+button.operator {
+  background-color: #28a745;
+}
+
+button.operator:hover {
+  background-color: #1e7e34;
+}
+
+button.function {
+  background-color: #6c757d;
+}
+
+button.function1{
+    background-color:deepskyblue
+}
+
+button.function:hover {
+  background-color: #5a6268;
+}
+
+button.clear {
+  background-color: #dc3545;
+}
+
+button.clear:hover {
+  background-color: #c82333;
+}
+
+button.equal {
+  background-color: #ffc107;
+  color: black;
+}
+
+button.equal:hover {
+  background-color: #e0a800;
+}
+#theme-toggle {
+  position: fixed;
+  top: 20px;       /* distance from top */
+  right: 20px;     /* distance from right */
+  z-index: 1000;   /* stays above other elements */
+  background-color: #444;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(0,0,0,0.3);
+  transition: background-color 0.3s ease;
+}
+
+#theme-toggle:hover {
+  background-color: #222;
+}
+body.dark {
+  background-color: #222;
+  color: white;
+}
+
+body.dark button {
+  background-color: #666;
+  color: white;
+}
+    </style>
+
+    
+<body>
+   <div class="calculator">
+  <input type="text" id="display" />
+  <div class="button-grid">
+    <button onclick="press('7')">7</button>
+    <button onclick="press('8')">8</button>
+    <button onclick="press('9')">9</button>
+    <button class="operator" onclick="press('/')">÷</button>
+
+    <button onclick="press('4')">4</button>
+    <button onclick="press('5')">5</button>
+    <button onclick="press('6')">6</button>
+    <button class="operator" onclick="press('*')">×</button>
+
+    <button onclick="press('1')">1</button>
+    <button onclick="press('2')">2</button>
+    <button onclick="press('3')">3</button>
+    <button class="operator" onclick="press('-')">−</button>
+
+    <button onclick="press('0')">0</button>
+    <button onclick="press('.')">.</button>
+    <button class="equal" onclick="calculate()">=</button>
+    <button class="operator" onclick="press('+')">+</button>
+
+    <button class="function" onclick="press('sin(')">sin</button>
+    <button class="function" onclick="press('cos(')">cos</button>
+    <button class="function" onclick="press('tan(')">tan</button>
+    <button class="function" onclick="press('log(')">log</button>
+
+     <!-- Inverse Trigonometric Functions -->
+    <button class="function" onclick="press('asin(')">sin⁻¹</button>
+    <button class="function" onclick="press('acos(')">cos⁻¹</button>
+    <button class="function" onclick="press('atan(')">tan⁻¹</button>
+
+    <!-- Backspace Button -->
+    <button class="function1" onclick="backspace()">DEL</button>
+
+    <button class="function" onclick="press('pow(')">xʸ</button>
+    <button class="function" onclick="press('sqrt(')">√</button>
+    <button class="function" onclick="press('abs(')">abs</button>
+    <button class="function" onclick="press('deg')">deg</button>
+
+    <button class="clear" onclick="clearDisplay()">AC</button>
+    <button onclick="press('(')">(</button>
+    <button onclick="press(')')">)</button>
+    <button onclick="press('pi')">π</button>
+
+   
+  </div>
+</div>
+  <button id="theme-toggle" onclick="toggleTheme()">🌙</button>
+      
+       
+       
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
+   
+    <script src="script.js"></script>
+</body>
+</html>
